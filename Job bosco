@@ -1,0 +1,24 @@
+ name: Deploy to Production
+    on:
+      push:
+        branches:
+          - main
+    jobs:
+      deployment:
+        runs-on: ubuntu-latest
+        environment: production # Optional: link to a defined environment
+        steps:
+          - name: Checkout code
+            uses: actions/checkout@v4
+          - name: Build application
+            run: npm install && npm run build # Example for a Node.js app
+          - name: Deploy to server
+            uses: appleboy/ssh-action@master # Example using an SSH deployment action
+            with:
+              host: ${{ secrets.SSH_HOST }}
+              username: ${{ secrets.SSH_USERNAME }}
+              key: ${{ secrets.SSH_PRIVATE_KEY }}
+              script: |
+                cd /var/www/your-app
+                git pull origin main
+                # ... other deployment commands
